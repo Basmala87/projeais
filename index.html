@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>استطلاع رأي</title>
+  <style>
+    :root{font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;}
+    body{display:flex;align-items:center;justify-content:center;min-height:100vh;background: linear-gradient(135deg, #e3f2fd, #fce4ec);margin:0;padding:20px}
+    .card{background:#fff;border-radius:12px;box-shadow:0 6px 20px rgba(20,30,50,0.08);max-width:720px;width:100%;padding:22px}
+    h1{margin:0 0 6px;font-size:1.5rem}
+    p.lead{margin:0 0 18px;color:#555}
+    form{margin-top:10px}
+    .question{padding:14px;border-radius:8px;border:1px solid #eef2f7;margin-bottom:12px}
+    .options{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+    label.option{display:flex;align-items:center;gap:10px;padding:10px;border-radius:8px;border:1px solid transparent;cursor:pointer}
+    label.option input{appearance:none; -webkit-appearance:none; width:18px;height:18px;border:2px solid #cbd5e1;border-radius:50%;position:relative}
+    label.option input:checked{background:#2563eb;border-color:#2563eb}
+    .btns{display:flex;gap:10px;margin-top:14px}
+    button{padding:10px 14px;border-radius:8px;border:none;cursor:pointer}
+    .btn-primary{background:#2563eb;color:white}
+    .btn-secondary{background:#eef2ff;color:#2563eb}
+    .results{margin-top:16px}
+    .bar{height:14px;background:#e6eefc;border-radius:8px;overflow:hidden}
+    .bar > i{display:block;height:100%;background:#2563eb;width:0}
+    .result-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+    .small{font-size:0.9rem;color:#333}
+    .meta{font-size:0.85rem;color:#666;margin-top:8px}
+    footer{margin-top:18px;font-size:0.85rem;color:#888;text-align:center}
+    @media (max-width:520px){.card{padding:16px}}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>⭐ استطلاع رأي ⭐</h1>
+    <p class="lead">ساعدينا نعرف رأيك! اختاري إجابة واحدة لكل سؤال ثم اضغطي إرسال.</p>
+
+    <form id="pollForm">
+      <div class="question" data-qid="q1">
+        <div class="small">1) ما هى الخدمة التي تودين تحسينها أولاً؟</div>
+        <div class="options">
+          <label class="option"><input type="radio" name="q1" value="خدمة العملاء"> <span>خدمة العملاء</span></label>
+          <label class="option"><input type="radio" name="q1" value="التوصيل"> <span>التوصيل</span></label>
+          <label class="option"><input type="radio" name="q1" value="جودة المنتج"> <span>جودة المنتج</span></label>
+          <label class="option"><input type="radio" name="q1" value="أسعار أفضل"> <span>أسعار أفضل</span></label>
+        </div>
+      </div>
+
+      <div class="question" data-qid="q2">
+        <div class="small">2) كم مرة تستخدم/تستخدمين خدمتنا في الشهر؟</div>
+        <div class="options">
+          <label class="option"><input type="radio" name="q2" value="أسبوعياً أو أكثر"> <span>أسبوعياً أو أكثر</span></label>
+          <label class="option"><input type="radio" name="q2" value="مرتين إلى ثلاث مرات"> <span>مرتين إلى ثلاث مرات</span></label>
+          <label class="option"><input type="radio" name="q2" value="مرة واحدة"> <span>مرة واحدة</span></label>
+          <label class="option"><input type="radio" name="q2" value="أبداً"> <span>أبداً</span></label>
+        </div>
+      </div>
+
+      <div class="btns">
+        <button type="button" class="btn-primary" id="submitBtn">إرسال</button>
+        <button type="button" class="btn-secondary" id="viewBtn">عرض النتائج</button>
+        <button type="button" id="resetBtn">إعادة ضبط النتائج</button>
+      </div>
+
+    </form>
+
+    <div class="results" id="results" aria-live="polite" hidden>
+      <h2 class="small">النتائج الحالية</h2>
+      <div id="resultsContainer"></div>
+      <div class="meta">النتائج مخزنة محليًا في متصفحك باستخدام <code>localStorage</code>. يمكنك مشاركتها كملف HTML إذا رغبتِ.</div>
+    </div>
+
+  </div>
+
+  <script>
+    
